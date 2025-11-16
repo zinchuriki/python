@@ -38,6 +38,104 @@ public:
     }
 };
 
+class Solution
+{
+public:
+    int numberOfSubstrings(string s)
+    {
+        int n = s.size();
+        vector<int> zeroes, ones, nextzero(n);
+
+        int one = 0, zero = 0;
+        int next = -1;
+        for (int i = 0; i < n; ++i)
+        {
+            if (s[i] == '1')
+                one++;
+            else
+                zero++;
+            zeroes.push_back(zero);
+            ones.push_back(one);
+            nextzero[n - i - 1] = next;
+            if (s[n - i - 1] == '0')
+                next = n - i - 1;
+        }
+
+        int ans = 0;
+        for (int i = 0; i < n; ++i)
+        {
+            int onei = 0, zeroi = 0;
+            if (i - 1 >= 0)
+            {
+                onei = ones[i - 1];
+                zeroi = zeroes[i - 1];
+            }
+
+            int j = i;
+            int temp = 0;
+            while (j < n)
+            {
+
+                one = ones[j] - onei;
+                zero = zeroes[j] - zeroi;
+                if (one >= zero * zero)
+                {
+
+                    int jnext = nextzero[j];
+
+                    if (jnext == -1)
+                    {
+                        temp = max(temp, n - j);
+                        // if(s[j]=='0') ans--;
+                        j = n;
+                    }
+                    else
+                    {
+                        temp = max(temp, jnext - i);
+                        j = jnext;
+                    }
+                }
+                else
+                {
+                    int needed = zero * zero - one;
+                    j += needed;
+                }
+            }
+            ans += temp;
+        }
+        return ans;
+    }
+};
+
+class Solution
+{
+public:
+    int numSub(string s)
+    {
+        int MOD = 1e9 + 7;
+        int n = s.size();
+        int temp = 0;
+        int ans = 0;
+
+        for (int i = 0; i < n; ++i)
+        {
+            if (s[i] == '1')
+            {
+                temp++;
+            }
+            else
+            {
+                ans = (ans + (temp * (temp + 1) / 2) % MOD) % MOD;
+                temp = 0;
+            }
+        }
+
+        ans = (ans + (temp * (temp + 1) / 2) % MOD) % MOD;
+
+        return ans;
+    }
+};
+
 int main()
 {
     ios::sync_with_stdio(false);
