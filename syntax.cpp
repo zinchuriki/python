@@ -136,6 +136,29 @@ public:
     }
 };
 
+class Solution
+{
+public:
+    bool kLengthApart(vector<int> &nums, int k)
+    {
+        int n = nums.size();
+        int prev = 0;
+        for (int i = 1; i < n; ++i)
+        {
+
+            if (nums[i] == 1)
+            {
+                if (i - prev - 1 < k)
+                    return false;
+                prev = i;
+            }
+        // }
+
+        return true;
+    }
+}
+};
+
 int main()
 {
     ios::sync_with_stdio(false);
