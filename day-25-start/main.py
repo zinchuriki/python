@@ -7,4 +7,4 @@ with open("./day-25-start/weather_data.csv") as data_file:
         if row[1] != "temp":  # Skip the header row
             temperatures.append(int(row[1]))
 
-print(temperatures)
+print(sum(temperatures)/len(temperatures))
