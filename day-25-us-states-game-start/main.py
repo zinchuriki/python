@@ -8,29 +8,34 @@ image = "./day-25-us-states-game-start/blank_states_img.gif"
 screen.addshape(image)
 turtle.shape(image)
 
-
 t = turtle.Turtle()
-t.hideturtle()  # Hides the arrow icon
+t.hideturtle()
 t.penup()
-answer = 0
-df = pd.read_csv("./day-25-us-states-game-start/50_states.csv")
 
+df = pd.read_csv("./day-25-us-states-game-start/50_states.csv")
 so_far = set()
-while (answer < 50):
+
+while len(so_far) < 50:
     answer_state = screen.textinput(
-        title="Guess the State", prompt="What's another state's name?")
+        title=f"{len(so_far)}/50 States Correct",
+        prompt="What's another state's name? (Type 'Exit' to quit)"
+    )
+
+    if answer_state is None or answer_state.title() == "Exit":
+        break
+
     answer_state = answer_state.title()
     states = df[df.state == answer_state]
-    if not states.empty:
-        if answer_state in so_far:
-            continue
-        answer += 1
+
+    if not states.empty and answer_state not in so_far:
         so_far.add(answer_state)
         t.goto(int(states.x.item()), int(states.y.item()))
-        t.write(f"{answer_state}", align="center",
-                font=("Arial", 10, "normal"))
+        t.write(answer_state, align="center", font=("Arial", 10, "normal"))
 
+all_states = set(df.state)  # Fixed: singular 'state'
+not_common = list(all_states - so_far)
 
-# print(answer_state)
+dff = pd.DataFrame(not_common, columns=["state"])
+dff.to_csv("states_to_learn.csv", index=False)
 
 turtle.mainloop()
