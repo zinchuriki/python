@@ -39,3 +39,11 @@ dff = pd.DataFrame(not_common, columns=["state"])
 dff.to_csv("states_to_learn.csv", index=False)
 
 turtle.mainloop()
+
+a = [2*n for n in range(1, 5)]
+print(a)
+
+names = ["Alex", "Beth", "Caroline", "Dave", "Eleanor", "Freddie"]
+
+long_names= [name.upper() for name in names if len(name)>=5]
+print(long_names)
